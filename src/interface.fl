@@ -1,0 +1,903 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0107 
+header_name {.h} 
+code_name {.cpp}
+decl {\#include <FL/Fl.H>} {} 
+
+decl {\#include <FL/x.H>} {} 
+
+decl {\#include <FL/Fl_Double_Window.H>} {public
+} 
+
+decl {\#include <FL/Fl_Image.H>} {public
+} 
+
+decl {\#include <FL/Fl_PNG_Image.H>} {public
+} 
+
+decl {\#include <FL/Fl_Pixmap.H>} {public
+} 
+
+decl {\#include <FL/fl_ask.H>} {} 
+
+decl {\#include <stdlib.h>} {} 
+
+decl {\#include <stdio.h>} {} 
+
+decl {\#ifdef __linux__} {public
+} 
+
+decl {\#include <X11/xpm.h>} {public
+} 
+
+decl {\#endif} {public
+} 
+
+decl {\#include "gba.xpm"} {} 
+
+decl {\#include "vbaexpress.xpm"} {} 
+
+decl {\#include "sdl_key.h"} {} 
+
+decl {extern Display *fl_display;} {} 
+
+class myWindow {: {public Fl_Double_Window}
+} {
+  decl {int event_enabled;} {public
+  }
+  Function {myWindow(int w, int h, const char *str=0) : Fl_Double_Window(w,h,str)} {} {
+    code {event_enabled=1;} {}
+  }
+  Function {handle(int e)} {return_type int
+  } {
+    code {if(!event_enabled) return 1;
+
+if(e==FL_KEYBOARD && Fl::event_key()==FL_Escape) 
+	return 1;
+
+return Fl_Double_Window::handle(e);} {}
+  }
+} 
+
+class InterfaceConfig {} {
+  decl {int ok;} {public
+  }
+  Function {InterfaceConfig()} {open
+  } {
+    Fl_Window MainWindow {
+      label Configuration open
+      xywh {352 319 355 205} type Double color 146 hide modal
+    } {
+      Fl_Box {} {
+        label VBA
+        xywh {113 18 55 25} labelfont 1 labelsize 22 labelcolor 129 align 20
+      }
+      Fl_Box {} {
+        label Express
+        xywh {166 18 89 25} labelfont 2 labelsize 22 labelcolor 237 align 20
+      }
+      Fl_Box label_config_interface {
+        label {Configuration de l'interface}
+        xywh {90 42 175 16} labelfont 1 labelsize 12 labelcolor 196
+      }
+      Fl_Check_Button check_fenetre_centree {
+        label {Démarrer la fenêtre centrée}
+        xywh {23 70 306 20} down_box DOWN_BOX labelsize 12 labelcolor 7
+      }
+      Fl_Check_Button check_sauvegarde_automatique {
+        label {Sauvegarde de la configuration automatique}
+        xywh {23 96 306 21} down_box DOWN_BOX labelsize 12 labelcolor 7
+      }
+      Fl_Check_Button check_souvenir_onglet {
+        label {Se souvenir de l'onglet actuel}
+        xywh {23 124 306 21} down_box DOWN_BOX labelsize 12 labelcolor 7
+      }
+      Fl_Button btn_ok {
+        label {&Ok}
+        callback {MainWindow->hide();
+ok=1;}
+        xywh {80 162 90 23} box ROUND_UP_BOX color 146 selection_color 146 labelfont 1 labelsize 12 labelcolor 7
+      }
+      Fl_Button btn_annuler {
+        label {&Annuler}
+        callback {MainWindow->hide();}
+        xywh {184 162 90 23} box ROUND_UP_BOX color 146 selection_color 146 labelfont 2 labelsize 12 labelcolor 7
+      }
+    }
+  }
+  Function {~InterfaceConfig()} {} {
+    code {delete MainWindow;} {}
+  }
+  Function {show()} {return_type int
+  } {
+    code {MainWindow->show();
+while(MainWindow->shown()) {
+Fl::check();
+}
+return ok;} {}
+  }
+} 
+
+class TextViewer {} {
+  Function {TextViewer()} {open
+  } {
+    Fl_Window MainWindow {
+      xywh {310 108 625 495} type Double color 146 hide resizable modal
+    } {
+      Fl_Button btn_fermer {
+        label Fermer
+        callback {MainWindow->hide();}
+        xywh {250 459 125 22} box ROUND_UP_BOX color 146 selection_color 146 labelsize 12 labelcolor 7
+      }
+      Fl_Browser browser {
+        xywh {7 10 608 435} labelfont 4 labelsize 12 textfont 4 textsize 12
+      }
+    }
+  }
+  Function {~TextViewer()} {} {
+    code {delete MainWindow;} {}
+  }
+  Function {show()} {return_type void
+  } {
+    code {MainWindow->show();
+while(MainWindow->shown()) {
+	Fl::wait();
+}} {}
+  }
+} 
+
+class About {} {
+  Function {About()} {open
+  } {
+    Fl_Window MainWindow {
+      label {A propos...}
+      xywh {320 144 450 510} type Double color 146 selection_color 41 hide modal
+    } {
+      Fl_Button btn_fermer {
+        label Fermer
+        callback {MainWindow->hide();}
+        xywh {165 467 125 25} box ROUND_UP_BOX color 146 selection_color 146 labelfont 1 labelsize 12 labelcolor 7
+      }
+      Fl_Box image_gba {
+        label {VBA Express est un Logiciel qui vous facilitera la configuration de Visual Boy Advance pour Linux.}
+        image {../images/gba_mini.png} xywh {93 46 263 159} labelsize 12 labelcolor 7 align 145
+      }
+      Fl_Box {} {
+        label VBA
+        xywh {159 7 55 25} labelfont 1 labelsize 22 labelcolor 129
+      }
+      Fl_Box {} {
+        label Express
+        xywh {218 7 70 25} labelfont 2 labelsize 22 labelcolor 237
+      }
+      Fl_Box {} {
+        label {Version 1.3 (1/2006) BETA}
+        xywh {123 31 203 15} labelsize 10 labelcolor 196
+      }
+      Fl_Box {} {
+        xywh {55 243 359 105} box DOWN_BOX color 146
+      }
+      Fl_Box label_auteur {
+        label {Auteur:}
+        xywh {81 254 64 25} labelfont 1 labelcolor 69 align 20
+      }
+      Fl_Box {} {
+        label {Asher256}
+        xywh {149 254 110 25} labelfont 1 labelcolor 207 align 20
+      }
+      Fl_Button btn_plus_info {
+        label {Cliquez ici pour plus d'infos...}
+        xywh {125 209 200 18} box ROUND_UP_BOX color 146 selection_color 146 labelsize 10 labelcolor 215
+      }
+      Fl_Box label_licence {
+        label {VBA Express est un logiciel libre. Sa licence est la licence GPL Version 2 ou ultérieure. Pour lire la licence:}
+        xywh {45 380 360 40} labelsize 12 labelcolor 7 align 144
+      }
+      Fl_Box label_titre_licence {
+        label {Licence:}
+        xywh {137 358 175 25} labelfont 1 labelsize 20 labelcolor 135
+      }
+      Fl_Button btn_lire_licence {
+        label {Cliquez ici pour lire la licence...}
+        xywh {125 423 200 18} box ROUND_UP_BOX color 146 selection_color 146 labelsize 10 labelcolor 215
+      }
+      Fl_Box label_site {
+        label {Site:}
+        xywh {81 279 55 25} labelfont 1 labelcolor 69 align 20
+      }
+      Fl_Box {} {
+        label {https://www.asher256.com/projects/vbaexpress/french.php}
+        xywh {149 279 190 25} labelfont 1 labelcolor 207 align 20
+      }
+      Fl_Box {} {
+        label {Email:}
+        xywh {81 307 55 25} labelfont 1 labelcolor 69 align 20
+      }
+      Fl_Box {} {
+        label {}
+        xywh {149 307 190 25} labelfont 1 labelcolor 207 align 20
+      }
+    }
+  }
+  Function {~About()} {} {
+    code {delete MainWindow;} {}
+  }
+  Function {show()} {return_type void
+  } {
+    code {MainWindow->show();
+while(MainWindow->shown()) {
+	Fl::wait();
+}} {}
+  }
+} 
+
+class Interface {open
+} {
+  decl {Fl_Image *_actual_skin;} {}
+  decl {int changed;} {public
+  }
+  decl {Pixmap icon_pixmap;} {public
+  }
+  decl {Pixmap icon_mask;} {public
+  }
+  Function {Interface()} {open
+  } {
+    Fl_Window MainWindow {
+      label {VBA Express - 1.3 BETA} selected
+      xywh {272 243 720 425} type Double
+      class myWindow visible
+    } {
+      Fl_Box image_fond {
+        xywh {0 0 724 429} box FLAT_BOX color 146 align 21
+      }
+      Fl_Menu_Bar {} {
+        xywh {205 104 313 23} box FLAT_BOX color 146 labelcolor 7 textcolor 7
+      } {
+        Submenu mnu_fichier {
+          label {&Fichier}
+          xywh {0 0 100 20} labelsize 10 labelcolor 7
+        } {
+          MenuItem mnu_ouvrir_jeu {
+            label {&Ouvrir un jeu...}
+            xywh {0 0 100 20} shortcut 0x4006f labelsize 10 labelcolor 7 divider
+          }
+          MenuItem mnu_enregistrer_config {
+            label {&Enregistrer la configuration...}
+            xywh {20 20 100 20} shortcut 0x40073 labelsize 10 labelcolor 7
+          }
+          MenuItem mnu_enregistrer_config_sous {
+            label {&Enregistrer la configuration sous...}
+            xywh {30 30 100 20} labelsize 10 labelcolor 7
+          }
+          MenuItem mnu_importer_config {
+            label {&Importer une configuration...}
+            xywh {10 10 100 20} shortcut 0x40069 labelsize 10 labelcolor 7 divider
+          }
+          MenuItem mnu_quitter {
+            label {&Quitter}
+            xywh {10 10 100 20} labelsize 10 labelcolor 7
+          }
+        }
+        Submenu mnu_lang {
+          label {&Langage}
+          xywh {10 10 100 20} labelsize 10 labelcolor 7
+        } {
+          MenuItem mnu_lang_fr {
+            label {&Français}
+            xywh {10 10 100 20} labelsize 10 labelcolor 7
+          }
+          MenuItem mnu_lang_en {
+            label {&English}
+            xywh {20 20 100 20} value 1 labelsize 10 labelcolor 7
+          }
+        }
+        Submenu mnu_config {
+          label {&Configuration} open
+          xywh {10 10 100 20} labelsize 10 labelcolor 7
+        } {
+          MenuItem mnu_config_interface {
+            label {&Interface}
+            xywh {20 20 100 20} labelsize 10 labelcolor 7
+          }
+          MenuItem mnu_config_skin {
+            label {&Skins}
+            xywh {30 30 100 20} labelsize 10 labelcolor 7
+          }
+        }
+        Submenu mnu_aide_menu {
+          label {&Aide}
+          xywh {20 20 100 20} labelsize 10 labelcolor 7
+        } {
+          MenuItem mnu_a_propos {
+            label {A &propos de VBA Express}
+            xywh {30 30 100 20} labelsize 10 labelcolor 7
+          }
+        }
+      }
+      Fl_Tabs onglets {
+        xywh {205 129 314 175} box UP_BOX color 146 selection_color 146 labelsize 10 labelcolor 55
+      } {
+        Fl_Group tab_affichage {
+          label Affichage
+          xywh {206 156 312 147} color 146 selection_color 146 labelsize 10 labelcolor 7 hide
+        } {
+          Fl_Check_Button check_plein_ecran {
+            label {&Plein Ecran}
+            callback {changed=1;
+/* if(check_plein_ecran->value())
+slide_video->deactivate();
+else
+slide_video->activate(); */}
+            xywh {216 169 92 16} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+          Fl_Group {} {open
+            xywh {217 193 91 76} box ENGRAVED_FRAME
+          } {
+            Fl_Round_Button check_interframe_aucune {
+              label Aucune
+              callback {changed=1;}
+              xywh {226 206 71 15} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button check_interframe_motion {
+              label {Motion Blur}
+              callback {changed=1;}
+              xywh {226 221 71 19} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button check_interframe_smart {
+              label Intelligent
+              callback {changed=1;}
+              xywh {226 239 71 18} type Radio down_box ROUND_DOWN_BOX value 1 labelsize 10 labelcolor 7
+            }
+          }
+          Fl_Box label_interframe {
+            label Interframe
+            xywh {226 188 62 12} box FLAT_BOX color 146 labelsize 10 labelcolor 7 align 20
+          }
+          Fl_Counter slide_video {
+            label Video
+            callback {changed=1;}
+            xywh {247 278 61 15} type Simple color 53 labelsize 10 labelcolor 7 align 4 minimum 0 maximum 3 step 1 value 3 textsize 10
+          }
+          Fl_Group {} {open
+            xywh {315 170 85 123} box ENGRAVED_FRAME
+          } {
+            Fl_Check_Button check_auto_skip {
+              label {&Auto Skip}
+              callback {changed=1;
+if(check_auto_skip->value()) {
+slide_frame_skip->deactivate();
+slide_gb_skip->deactivate();
+}
+else {
+slide_frame_skip->activate();
+slide_gb_skip->activate();
+}}
+              xywh {325 185 65 15} down_box DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Counter slide_frame_skip {
+              label {Frame skip}
+              callback {changed=1;}
+              xywh {329 219 56 15} type Simple color 53 labelsize 10 labelcolor 7 align 1 minimum 0 maximum 5 step 1 value 3 textsize 10
+            }
+            Fl_Counter slide_gb_skip {
+              label {GB Frameskip}
+              callback {changed=1;}
+              xywh {328 256 56 15} type Simple color 53 labelsize 10 labelcolor 7 align 1 minimum 0 maximum 5 step 1 textsize 10
+            }
+          }
+          Fl_Browser browser_filter {
+            label {Filtre Graphique:}
+            callback {changed=1;}
+            xywh {408 181 100 111} type Hold selection_color 246 labelsize 10 labelcolor 7 align 5 textsize 10
+          }
+        }
+        Fl_Group tab_son {
+          label Son
+          xywh {206 156 312 147} color 146 selection_color 146 labelsize 10 labelcolor 7 hide
+        } {
+          Fl_Check_Button check_son_active {
+            label {&Le son activé}
+            callback {changed=1;
+
+if(!check_son_active->value()) {
+group_sound_qualite->deactivate();
+group_sound_divers->deactivate();
+slide_volume->deactivate();
+}
+else {
+group_sound_qualite->activate();
+group_sound_divers->activate();
+slide_volume->activate();
+}}
+            xywh {260 174 80 17} down_box DOWN_BOX value 1 labelsize 10 labelcolor 7
+          }
+          Fl_Group group_sound_qualite {open
+            xywh {260 201 80 80} box ENGRAVED_FRAME
+          } {
+            Fl_Round_Button radio_44 {
+              label {44 Khz}
+              callback {changed=1;}
+              xywh {269 214 54 17} type Radio down_box ROUND_DOWN_BOX value 1 labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button radio_22 {
+              label {22 Khz}
+              callback {changed=1;}
+              xywh {269 234 54 17} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button radio_11 {
+              label {11 Khz}
+              callback {changed=1;}
+              xywh {270 256 54 17} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+          }
+          Fl_Box label_qualite_son {
+            label {Qualité}
+            xywh {265 195 40 12} box FLAT_BOX color 146 labelsize 10 labelcolor 7 align 20
+          }
+          Fl_Group group_sound_divers {open
+            xywh {357 183 111 77} box ENGRAVED_FRAME
+          } {
+            Fl_Check_Button check_reverse_stereo {
+              label {&Reverse Stereo}
+              callback {changed=1;}
+              xywh {363 190 90 20} down_box DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Check_Button check_low_pass_filter {
+              label {&Low Pass Filter}
+              callback {changed=1;}
+              xywh {363 212 90 20} down_box DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Check_Button check_echo {
+              label {&Echo}
+              callback {changed=1;}
+              xywh {363 235 90 20} down_box DOWN_BOX labelsize 10 labelcolor 7
+            }
+          }
+          Fl_Box label_divers {
+            label Divers
+            xywh {366 178 39 12} box FLAT_BOX color 146 labelsize 10 labelcolor 7 align 20
+          }
+          Fl_Counter slide_volume {
+            label {Volume:}
+            callback {changed=1;}
+            xywh {393 268 75 15} type Simple labelsize 10 labelcolor 7 align 4 minimum 0 maximum 3 step 1 textsize 10
+          }
+        }
+        Fl_Group tab_controle {
+          label {Contrôle}
+          xywh {206 156 312 147} color 146 selection_color 146 labelsize 10 labelcolor 7 hide
+        } {
+          Fl_Group {} {
+            xywh {213 168 95 125} box ENGRAVED_FRAME
+          } {
+            Fl_Output output_key_left {
+              label Left
+              xywh {262 176 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_right {
+              label Right
+              xywh {262 195 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_up {
+              label Up
+              xywh {262 214 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_down {
+              label Down
+              xywh {262 232 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_speed {
+              label Speed
+              xywh {262 251 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_capture {
+              label Capture
+              xywh {262 269 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+          }
+          Fl_Button {} {
+            label Speed
+            callback {changed=1;
+getkey(output_key_speed);}
+            xywh {317 172 45 15} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label Capture
+            callback {changed=1;
+getkey(output_key_capture);}
+            xywh {367 172 45 15} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label L
+            callback {changed=1;
+getkey(output_key_l);}
+            xywh {365 192 20 15} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label R
+            callback {changed=1;
+getkey(output_key_r);}
+            xywh {389 192 21 15} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label {@2<}
+            callback {getkey(output_key_up);
+changed=1;}
+            xywh {336 203 18 23} box ROUND_UP_BOX color 53 labelsize 10 align 17
+          }
+          Fl_Button {} {
+            label {@<}
+            callback {getkey(output_key_left);
+changed=1;}
+            xywh {315 222 23 16} box ROUND_UP_BOX color 53 labelsize 10 align 24
+          }
+          Fl_Button {} {
+            label {@2>}
+            callback {getkey(output_key_down);
+changed=1;}
+            xywh {336 234 18 23} box ROUND_UP_BOX color 53 labelsize 10 align 18
+          }
+          Fl_Button {} {
+            label {@>}
+            callback {getkey(output_key_right);
+changed=1;}
+            xywh {350 222 25 16} box ROUND_UP_BOX color 53 labelsize 10 align 24
+          }
+          Fl_Button {} {
+            label A
+            callback {getkey(output_key_a);
+changed=1;}
+            xywh {392 229 25 20} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label B
+            callback {getkey(output_key_b);
+changed=1;}
+            xywh {369 246 25 20} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label Select
+            callback {getkey(output_key_select);
+changed=1;}
+            xywh {316 278 45 15} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Button {} {
+            label Start
+            callback {getkey(output_key_start);
+changed=1;}
+            xywh {369 278 45 15} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Group {} {
+            xywh {423 168 85 125} box ENGRAVED_FRAME
+          } {
+            Fl_Output output_key_a {
+              label A
+              xywh {465 176 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_b {
+              label B
+              xywh {465 195 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_start {
+              label Start
+              xywh {465 214 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_select {
+              label Select
+              xywh {465 232 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_l {
+              label L
+              xywh {464 250 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+            Fl_Output output_key_r {
+              label R
+              xywh {464 268 35 13} box THIN_DOWN_BOX labelsize 10 labelcolor 7 textsize 10
+            }
+          }
+        }
+        Fl_Group tab_autre {
+          label Autre
+          xywh {206 156 312 147} color 146 selection_color 146 labelsize 10 labelcolor 7
+        } {
+          Fl_Group {} {open
+            xywh {218 176 90 48} box ENGRAVED_FRAME
+          } {
+            Fl_Round_Button radio_capture_bmp {
+              label BMP
+              callback {changed=1;}
+              xywh {231 184 47 17} type Radio down_box ROUND_DOWN_BOX value 1 labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button radio_capture_png {
+              label PNG
+              callback {changed=1;}
+              xywh {231 203 47 17} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+          }
+          Fl_Box label_screenshot {
+            label Screenshot
+            xywh {225 171 63 12} box FLAT_BOX color 146 labelsize 10 labelcolor 7 align 20
+          }
+          Fl_Check_Button check_color_option {
+            label {&Color Option}
+            callback {changed=1;}
+            xywh {218 235 95 16} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+          Fl_Check_Button check_pause_si_inactif {
+            label {&Pause si inactif}
+            callback {changed=1;}
+            xywh {218 254 95 16} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+          Fl_Check_Button check_agb_print {
+            label {&Imprimante}
+            callback {changed=1;}
+            xywh {218 275 95 15} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+          Fl_Group {} {open
+            xywh {323 176 94 88} box ENGRAVED_FRAME
+          } {
+            Fl_Round_Button radio_speed_none {
+              label {Non affichée}
+              callback {changed=1;
+check_speed_transparent->deactivate();}
+              xywh {328 185 75 17} type Radio down_box ROUND_DOWN_BOX value 1 labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button radio_speed_percentage {
+              label Pourcentage
+              callback {changed=1;
+check_speed_transparent->activate();}
+              xywh {328 203 75 17} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Round_Button radio_speed_detailed {
+              label {Détaillée}
+              callback {changed=1;
+check_speed_transparent->activate();}
+              xywh {328 221 75 17} type Radio down_box ROUND_DOWN_BOX labelsize 10 labelcolor 7
+            }
+            Fl_Check_Button check_speed_transparent {
+              label {&Transparente}
+              callback {changed=1;}
+              xywh {328 242 80 16} down_box DOWN_BOX labelsize 10 labelcolor 7
+            }
+          }
+          Fl_Box label_afficher_rapidite {
+            label { Rapidite}
+            xywh {331 171 62 12} box FLAT_BOX color 146 labelsize 10 labelcolor 7 align 16
+          }
+          Fl_Check_Button check_disable_status {
+            label {&Désactiver Message Status}
+            callback {changed=1;}
+            xywh {322 275 161 15} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+          Fl_Check_Button check_enable_mmx {
+            label {&MMX}
+            callback {changed=1;}
+            xywh {423 176 45 15} down_box DOWN_BOX labelsize 10 labelcolor 7 align 16
+          }
+          Fl_Check_Button check_enable_rtc {
+            label {&RTC}
+            callback {changed=1;}
+            xywh {423 200 45 15} down_box DOWN_BOX labelsize 10 labelcolor 7 align 16
+          }
+          Fl_Check_Button check_enhanced_detection {
+            label {E.Detect}
+            callback {changed=1;}
+            xywh {423 225 59 15} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+          Fl_Check_Button check_bordure_auto {
+            label {Bordure Auto}
+            callback {changed=1;}
+            xywh {423 249 90 15} down_box DOWN_BOX labelsize 10 labelcolor 7
+          }
+        }
+        Fl_Group tab_path {
+          label Chemins open
+          xywh {206 156 311 147} color 146 selection_color 146 labelsize 10 labelcolor 7 hide
+        } {
+          Fl_Button btn_effacer_sauvegardes {
+            label x
+            xywh {219 180 20 16} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Output output_chemin_sauvegardes {
+            label {Chemin des sauvegardes (save state)}
+            xywh {246 180 221 15} box THIN_DOWN_BOX labelsize 10 labelcolor 7 align 5 textsize 10
+          }
+          Fl_Button btn_chemin_sauvegardes {
+            label {...}
+            xywh {475 180 25 16} box ROUND_UP_BOX color 53 labelfont 1 labelsize 10
+          }
+          Fl_Button btn_effacer_gameboy {
+            label x
+            xywh {219 211 20 16} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Output output_chemin_gameboy {
+            label {Chemin des sauvegardes GameBoy}
+            xywh {246 211 221 15} box THIN_DOWN_BOX labelsize 10 labelcolor 7 align 5 textsize 10
+          }
+          Fl_Button btn_chemin_gameboy {
+            label {...}
+            xywh {475 211 25 16} box ROUND_UP_BOX color 53 labelfont 1 labelsize 10
+          }
+          Fl_Button btn_effacer_captures {
+            label x
+            xywh {219 242 20 16} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Output output_chemin_captures {
+            label {Chemin des captures d'écran}
+            xywh {246 242 221 15} box THIN_DOWN_BOX labelsize 10 labelcolor 7 align 5 textsize 10
+          }
+          Fl_Button btn_chemin_captures {
+            label {...}
+            xywh {475 242 25 16} box ROUND_UP_BOX color 53 labelfont 1 labelsize 10
+          }
+          Fl_Button btn_effacer_bios {
+            label x
+            xywh {220 275 20 16} box ROUND_UP_BOX color 53 labelsize 10
+          }
+          Fl_Output output_chemin_bios {
+            label {Chemin du BIOS (STARLING)}
+            xywh {247 275 221 15} box THIN_DOWN_BOX labelsize 10 labelcolor 7 align 5 textsize 10
+          }
+          Fl_Button btn_chemin_bios {
+            label {...}
+            xywh {476 275 25 16} box ROUND_UP_BOX color 53 labelfont 1 labelsize 10
+          }
+        }
+      }
+      Fl_Button btn_quitter {
+        label {&Quitter}
+        xywh {626 153 50 50} box ROUND_UP_BOX color 53 labelfont 2 labelsize 10
+      }
+      Fl_Button btn_jouer {
+        label {&Jouer!}
+        xywh {561 175 50 50} box ROUND_UP_BOX color 54 labelfont 1 labelsize 10 labelcolor 130
+      }
+    }
+    code {_actual_skin=0;
+default_skin();
+
+browser_filter->add("None");
+browser_filter->add("TV Mode");
+browser_filter->add("2xSai");
+browser_filter->add("Super 2xSai");
+browser_filter->add("Super Eagle");
+browser_filter->add("Pixelate");
+browser_filter->add("Motion Blur");
+browser_filter->add("AMAME2x");
+browser_filter->add("Simple2x");
+browser_filter->add("Bilinear");
+browser_filter->add("Bilinear+");
+browser_filter->add("hq2x");
+browser_filter->add("lq2x");
+browser_filter->value(1);
+changed=0;
+
+\#ifdef __linux__
+XpmCreatePixmapFromData(fl_display, DefaultRootWindow(fl_display), vbaexpress_xpm, &icon_pixmap, &icon_mask, NULL);
+MainWindow->icon((char *)icon_pixmap);
+\#endif} {}
+  }
+  Function {~Interface()} {} {
+    code {delete _actual_skin;
+_actual_skin=0;
+delete MainWindow;} {}
+  }
+  Function {getkey(Fl_Output *output)} {} {
+    code {char tmp[256];
+const char *str = output->value();
+int actual = (int)strtol(str,(char **)0,16);
+int newkey = vba_getkey(actual);
+sprintf(tmp,"%04x",newkey);
+output->value(tmp);} {}
+  }
+  Function {dommage()} {return_type void
+  } {
+    code {MainWindow->redraw();} {}
+  }
+  Function {show(int argc, char **argv)} {return_type void
+  } {
+    code {MainWindow->show(argc,argv);
+
+\#ifdef __linux__
+XWMHints *hints = XGetWMHints(fl_display,fl_xid(MainWindow));
+hints->flags|=IconMaskHint;
+hints->icon_mask = icon_mask;
+XSetWMHints(fl_display,fl_xid(MainWindow),hints);
+XFree(hints);
+\#endif} {}
+  }
+  Function {default_skin()} {} {
+    code {if(_actual_skin) 
+	delete _actual_skin;
+
+//allocation d'un nouveau skin
+_actual_skin = new Fl_Pixmap(gba_xpm);
+
+//application du skin
+image_fond->image(_actual_skin);
+
+//refresh de la fenêtre
+MainWindow->redraw();} {}
+  }
+  Function {change_skin(const char *filename)} {open
+  } {
+    code {//on teste l'existence du fichier
+FILE *f = fopen(filename,"r");
+// !f alors mettre l'image par défaut
+if(!f) {
+	default_skin();
+	return;
+}
+else
+	fclose(f);
+
+
+if(_actual_skin) 
+	delete _actual_skin;
+
+//allocation d'un nouveau skin
+_actual_skin = new Fl_PNG_Image(filename);
+
+//application du skin
+image_fond->image(_actual_skin);
+
+//refresh de la fenêtre
+MainWindow->redraw();} {}
+  }
+} 
+
+class SkinManager {} {
+  decl {const char *msg_skin;} {public
+  }
+  decl {int ok;} {public
+  }
+  Function {SkinManager()} {} {
+    Fl_Window MainWindow {
+      label Revetement
+      xywh {406 188 265 305} type Double color 146 hide modal
+    } {
+      Fl_Box {} {
+        label VBA
+        xywh {62 15 55 25} labelfont 1 labelsize 22 labelcolor 129 align 20
+      }
+      Fl_Box {} {
+        label Express
+        xywh {113 15 89 25} labelfont 2 labelsize 22 labelcolor 237 align 20
+      }
+      Fl_Box label_config_skin {
+        label {Configuration du revêtement}
+        xywh {17 39 233 16} labelfont 1 labelsize 12 labelcolor 196
+      }
+      Fl_Button btn_ok {
+        label {&Ok}
+        callback {if(list->value()==0) {
+	fl_alert(msg_skin);
+	return;
+}
+
+MainWindow->hide();
+ok=1;}
+        xywh {40 262 90 23} box ROUND_UP_BOX color 146 selection_color 146 labelfont 1 labelsize 12 labelcolor 7
+      }
+      Fl_Button btn_annuler {
+        label {&Annuler}
+        callback {MainWindow->hide();}
+        xywh {140 262 90 23} box ROUND_UP_BOX color 146 selection_color 146 labelfont 2 labelsize 12 labelcolor 7
+      }
+      Fl_Browser list {
+        xywh {29 65 210 180} type Hold labelsize 12 textsize 12
+      }
+    }
+    code {msg_skin="";} {}
+  }
+  Function {show(const char *msg)} {return_type int
+  } {
+    code {ok=0;
+msg_skin=msg;
+MainWindow->show();
+while(MainWindow->shown()) {
+	Fl::wait();
+}
+return ok;} {}
+  }
+} 

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=VBA Express
+Comment=Frontend pour VisualBoyAdvance
+Exec=vbaexpress
+Icon=vbaexpress.png
+Terminal=false
+Type=Application
+Categories=Application;Game
